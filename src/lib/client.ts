@@ -1,7 +1,7 @@
 import type { Snapshot } from "./view";
 
 export type SignedIn = Snapshot & { signedIn: true };
-export type SignedOut = { signedIn: false; config: { missing: string[]; ready: boolean } };
+export type SignedOut = { signedIn: false; config: { missing: string[]; ready: boolean; devConsole: boolean } };
 export type Me = SignedIn | SignedOut;
 
 /** What BankA's server says about the verification it just opened for a new account. */

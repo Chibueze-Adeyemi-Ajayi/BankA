@@ -38,6 +38,21 @@ What the installed app does and does not do: it opens full screen with safe-area
 
 Icons are drawn by `scripts/make-icons.mjs` (`node scripts/make-icons.mjs`).
 
+## Deploy on Render
+
+Render gives you HTTPS automatically, which the install-to-home-screen and the face-check camera both need.
+
+1. **Push the code to GitHub** (this folder is already a repo with `origin` at `github.com/Chibueze-Adeyemi-Ajayi/BankA`, branch `dev`): `git push`. `.env.local` is ignored, so your key does not go up.
+2. **In Render:** New → **Blueprint** → choose the repo and the `dev` branch (it reads `render.yaml`). Or New → **Web Service** with: runtime **Node**, build command `npm ci && npm run build`, start command `npm start`, health check path `/api/me`, **one instance**.
+3. **Set the environment variables** (Environment tab): `JILO_API_KEY` (your secret test key), `JILO_WORKFLOW_ID`, and optionally `JILO_TIER2_WORKFLOW_ID` / `JILO_TIER3_WORKFLOW_ID`. `JILO_BASE_URL` is already the sandbox. Set `NODE_VERSION=22` if you do not use the blueprint.
+4. **Allow the new address in Jilo:** add `https://<your-service>.onrender.com` to the origins Jilo allows for embedding in your environment, or the verification page shows blank inside the app (the "Open in a new tab" link still works).
+5. Open the URL on your phone and add it to the home screen (see above).
+
+Things that matter on Render:
+- **BankA forgets everything** when the service restarts, redeploys, or (free plan) falls asleep after about 15 idle minutes and wakes with a cold start of up to a minute. Accounts and sessions are in memory by design. Sign up again after a restart. Keep it at **one instance**: two would each have their own memory.
+- **The Jilo console and Reset button are off in production** (they have no sign-in, so anyone with the URL could read the verification calls or wipe the demo). Set `BANKA_DEV_CONSOLE=true` on the service while you are testing, and back to `false` when you share the link.
+- The secret key stays on Render's server. It is never sent to the browser.
+
 ## Things to know
 
 - **Jilo only frames its pages on allowed origins.** If the verification page is blank inside the phone, ask Jilo to allow `http://localhost:3100` for embedding, or use "Open in a new tab" under the page: the phone keeps checking Jilo and updates itself.

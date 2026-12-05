@@ -1,0 +1,26 @@
+# Render Blueprint for BankA. In Render: New > Blueprint > pick this repo. Fill in the two secrets when asked.
+services:
+  - type: web
+    name: banka
+    runtime: node
+    plan: free                  # free sleeps after ~15 minutes idle and forgets everything (see README); use a paid plan to keep it awake
+    numInstances: 1             # BankA keeps its data in memory, so it must stay a single instance
+    buildCommand: npm ci && npm run build
+    startCommand: npm start     # listens on Render's PORT
+    healthCheckPath: /api/me
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JILO_BASE_URL
+        value: https://sandbox.jilointelligence.com
+      - key: JILO_API_KEY       # your SECRET test key (jilo_sk_test_...)
+        sync: false
+      - key: JILO_WORKFLOW_ID   # the individual workflow's id from the Jilo dashboard
+        sync: false
+      - key: JILO_TIER2_WORKFLOW_ID
+        sync: false
+      - key: JILO_TIER3_WORKFLOW_ID
+        sync: false
+      - key: BANKA_DEV_CONSOLE  # "true" shows the Jilo console and the Reset button. Anyone with the URL could use them, so keep it false when sharing.
+        value: "false"

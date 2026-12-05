@@ -1,4 +1,5 @@
 import { sentToday, type User } from "./db";
+import { devConsoleEnabled } from "./devAccess";
 import { jiloMissing } from "./jilo";
 import { nextTier, TIERS } from "./tiers";
 
@@ -52,7 +53,7 @@ export function snapshot(user: User) {
       { name: "Utilities", spent: Math.round(30 + rnd() * 60), tone: "violet" },
       { name: "Entertainment", spent: Math.round(15 + rnd() * 70), tone: "rose" },
     ],
-    config: { missing: jiloMissing(), ready: jiloMissing().length === 0 },
+    config: { missing: jiloMissing(), ready: jiloMissing().length === 0, devConsole: devConsoleEnabled() },
   };
 }
 

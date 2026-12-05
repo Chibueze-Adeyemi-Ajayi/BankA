@@ -50,13 +50,13 @@ function App() {
   useEffect(() => { sheetRef.current = sheet; }, [sheet]);
   const load = useCallback(async () => {
     try { setMe(await api<Me>("/api/me")); }
-    catch { setMe({ signedIn: false, config: { missing: [], ready: true } }); }
+    catch { setMe({ signedIn: false, config: { missing: [], ready: true, devConsole: false } }); }
   }, []);
   useEffect(() => {
     let live = true;
     api<Me>("/api/me")
       .then((m) => { if (live) setMe(m); })
-      .catch(() => { if (live) setMe({ signedIn: false, config: { missing: [], ready: true } }); });
+      .catch(() => { if (live) setMe({ signedIn: false, config: { missing: [], ready: true, devConsole: false } }); });
     return () => { live = false; };
   }, []);
 
@@ -243,7 +243,7 @@ function App() {
         )}
         <DialogHost />
       </PhoneShell>
-      <DevConsole onReset={reset} />
+      {me?.config.devConsole && <DevConsole onReset={reset} />}
     </main>
   );
 }
