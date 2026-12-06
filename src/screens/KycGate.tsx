@@ -10,8 +10,10 @@ const STEPS = [
 ] as const;
 
 /** Shown until Jilo has verified the customer: the account exists, but nothing can be sent yet. */
-export function KycGate({ me, busy, onStart, onCheck, onSignOut }: {
+export function KycGate({ me, busy, onStart, onCheck, onSignOut, onSkip }: {
   me: SignedIn; busy: boolean; onStart: () => void; onCheck: () => void; onSignOut: () => void;
+  /** Test shortcut, only given while the dev console is on: skip the review and go to Tier 1. */
+  onSkip?: () => void;
 }) {
   const s = me.kyc.status;
   const review = s === "EDD_REQUIRED";
@@ -42,6 +44,7 @@ export function KycGate({ me, busy, onStart, onCheck, onSignOut }: {
       <div className="mt-auto space-y-2 pt-6">
         {review ? <Button busy={busy} onClick={onCheck} variant="soft">Check again</Button>
           : <Button busy={busy} onClick={onStart}>{s === "IN_PROGRESS" ? "Continue verification" : failed ? "Try again" : "Start verification"}</Button>}
+        {onSkip && <button onClick={onSkip} className="w-full rounded-2xl border border-dashed border-brand-300 py-2.5 text-[13px] font-semibold text-brand-700">Test shortcut: mark me verified (Tier 1)</button>}
         <button onClick={onSignOut} className="w-full py-2 text-[13px] font-semibold text-mute">Sign out</button>
         <p className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-mute"><Icon name="lock" size={12} />Secured and checked by Jilo Intelligence</p>
       </div>

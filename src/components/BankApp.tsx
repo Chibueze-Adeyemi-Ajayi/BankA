@@ -185,6 +185,14 @@ function App() {
     await load();
   };
 
+  /** Test shortcut: the customer is stuck in the bank's review, so put them on Tier 1 and go on to the upgrade. */
+  const skipReview = async () => {
+    setBusy(true);
+    try { take(await api<Snapshot>("/api/dev/verify", { method: "POST" })); }
+    catch (e) { dialog.show({ tone: "error", title: "Could not skip the review", message: e instanceof Error ? e.message : "Please try again.", primary: { label: "OK" } }); }
+    finally { setBusy(false); }
+  };
+
   const reset = async () => {
     await api("/api/dev/reset", { method: "POST" });
     setSheet(null); setScreen("home");
@@ -204,7 +212,7 @@ function App() {
     dark = true;
     body = <Auth missing={me.config.missing} onIn={accountOpened} />;
   } else if (!me.tier) {
-    body = <KycGate me={me} busy={busy} onStart={startOnboarding} onCheck={checkNow} onSignOut={signOut} />;
+    body = <KycGate me={me} busy={busy} onStart={startOnboarding} onCheck={checkNow} onSignOut={signOut} onSkip={me.config.devConsole ? skipReview : undefined} />;
   } else if (screen === "sent" && sent) {
     dark = true;
     body = <Sent name={sent.name} amount={sent.amount} onDone={() => goto("home")} />;
