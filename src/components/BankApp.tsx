@@ -210,7 +210,7 @@ function App() {
     body = <div className="grid flex-1 place-items-center text-brand-600"><Spinner size={30} /></div>;
   } else if (!me.signedIn) {
     dark = true;
-    body = <Auth missing={me.config.missing} onIn={accountOpened} />;
+    body = <Auth missing={me.config.missing} demo={me.config.devConsole} onIn={accountOpened} />;
   } else if (!me.tier) {
     body = <KycGate me={me} busy={busy} onStart={startOnboarding} onCheck={checkNow} onSignOut={signOut} onSkip={me.config.devConsole ? skipReview : undefined} />;
   } else if (screen === "sent" && sent) {

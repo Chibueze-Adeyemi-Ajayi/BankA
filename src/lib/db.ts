@@ -96,6 +96,8 @@ function seedTxns(): Txn[] {
 }
 
 export interface NewUser {
+  /** Only for the demo login, which stands in for a customer Jilo already holds under this id. */
+  id?: string;
   email: string;
   phone: string;
   password: string;
@@ -108,7 +110,7 @@ export interface NewUser {
 }
 
 export function createUser(input: NewUser): User {
-  const id = `banka-${randomUUID().slice(0, 8)}`;
+  const id = input.id ?? `banka-${randomUUID().slice(0, 8)}`;
   const user: User = {
     id,
     email: input.email.toLowerCase(),
